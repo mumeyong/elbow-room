@@ -1,0 +1,3 @@
+/* Arupa Mebel: turmeric and dark wood on a cool plaster, with full, carved-looking letters. */
+:root { --paper: #f0efe8; --surface: #fdfcf8; --ink: #2b1b10; --quiet: #675a4c; --line: #d3cec0; --action: #8a5600; --display-weight: 400; }
+.opening h1 { max-width: 14ch; }

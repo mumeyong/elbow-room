@@ -1,12 +1,14 @@
 {
   "local": {
     "room": "http://127.0.0.1:8080/",
+    "arupa-mebel": "http://localhost:8084/",
     "tansy-and-pine": "http://localhost:8081/",
     "hollis-bentwood": "http://localhost:8082/",
     "low-tide": "http://localhost:8083/"
   },
   "production": {
     "room": "https://elbow-room-plan.netlify.app/",
+    "arupa-mebel": "https://arupa-mebel.netlify.app/",
     "tansy-and-pine": "https://tansy-and-pine.netlify.app/",
     "hollis-bentwood": "https://hollis-bentwood.netlify.app/",
     "low-tide": "https://low-tide-furniture.netlify.app/"

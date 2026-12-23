@@ -59,7 +59,7 @@ test("a workshop that charges in rupiah keeps to a budget in dollars", () => {
 
 test("a workshop that makes any size suggests one, and its starting price stays a starting price", () => {
   // Test numbers only, not a real price.
-  const w = WORKSHOPS[0];
+  const w = WORKSHOPS.find((x) => x.key === "tansy-and-pine");
   const maker = { ...DATA[w.key], pieces: Object.keys(KINDS).map((kind) => ({ id: kind, kind, name: "To order", note: "Any wood.", anySize: true, price: { from: 100, open: true } })) };
   for (const kind of Object.keys(KINDS)) for (const width of [30, 63, 93, 180, 600]) {
     const note = { kind, maxWidthCm: width, maxDepthCm: 60, maxHeightCm: 240, budget: 300 }, answer = Quote.answer(maker, note, w.home);

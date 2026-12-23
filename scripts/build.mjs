@@ -101,7 +101,7 @@ const names = (list) => new Intl.ListFormat("en").format(list.map((w) => w.name)
 const values = {
   COUNT: ["no", "one", "two", "three", "four"][workshops.length] || String(workshops.length),
   WHO_IS_REAL: [
-    real.length ? `${names(real)} ${real.length > 1 ? "are real workshops" : "is a real workshop"}.` : "",
+    real.length ? `${names(real)} ${real.length > 1 ? "are real workshops" : `is a real workshop in ${real[0].place}`}.` : "",
     madeUp.length ? `${names(madeUp)} ${madeUp.length > 1 ? "are" : "is"} made up for a demonstration.` : "",
     drafts.length ? `${names(drafts)} ${drafts.length > 1 ? "have" : "has"} not checked this draft yet.` : "",
   ].filter(Boolean).join(" "),

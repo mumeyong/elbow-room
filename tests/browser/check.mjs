@@ -39,8 +39,8 @@ async function withoutKey() {
   await page.shot("1-room");
   assert.equal(await page.locator("#ledger-table").isVisible(), false, "Nothing is sent before the visitor asks.");
   await page.click("#ask-all");
-  await page.waitForSelector(".offer >> nth=2");
-  assert.deepEqual((await page.locator(".offer-size").allInnerTexts()), ["91 x 70 x 74 cm", "80 x 60 x 74 cm", "91 x 60 x 75 cm"]);
+  await page.waitForSelector(".offer >> nth=3");
+  assert.deepEqual((await page.locator(".offer-size").allInnerTexts()), ["91 x 70 x 74 cm", "91 x 70 x 74 cm", "80 x 60 x 74 cm", "91 x 60 x 75 cm"]);
   await page.locator("#note").evaluate((node) => node.scrollIntoView({ block: "start", behavior: "instant" }));
   await page.shot("2-offers");
   await page.locator(".offer", { hasText: "Sill Desk" }).getByRole("button").click();
@@ -56,11 +56,11 @@ async function withoutKey() {
   await page.getByRole("button", { name: "Find one that fits" }).first().click();
   await page.waitForFunction(() => /60 cm deep/.test(document.querySelector("#note-text").textContent));
   await page.click("#ask-all");
-  await page.locator(".offer", { hasText: "91 x 60 x 74 cm" }).getByRole("button").click();
+  await page.locator(".offer", { hasText: "Sill Desk" }).filter({ hasText: "91 x 60 x 74 cm" }).getByRole("button").click();
   await page.waitForFunction(() => /^Everything works/.test(document.querySelector("#problems").innerText));
   await page.evaluate(() => scrollTo(0, 0));
   await page.shot("5-fixed");
-  assert.equal(await page.locator("#ledger-rows tr").count(), 6);
+  assert.equal(await page.locator("#ledger-rows tr").count(), 8);
   for (const text of await page.locator("#ledger-rows td:nth-child(2)").allInnerTexts()) assert.match(text, /^Desk, up to 93 cm wide, [67]0 cm deep and 90 cm high, for \$300 or less\.$/);
 
   // Keyboard: move, turn and take out a piece, then undo.
@@ -69,7 +69,7 @@ async function withoutKey() {
   assert.equal(await page.evaluate(() => JSON.parse(localStorage["elbow-room-v1"]).items.find((i) => i.id === "bed-1").y), 140);
   assert.equal(await page.evaluate(() => document.activeElement.dataset.id), "bed-1", "Focus stays on the piece after it moves.");
   await page.keyboard.press("Delete");
-  assert.equal(await page.locator('[data-id="bed-1"]').count(), 0);
+  await page.waitForFunction(() => !document.querySelector('[data-id="bed-1"]'));
   await page.click("#undo");
   await page.waitForSelector('[data-id="bed-1"]');
   assert.deepEqual(page.faults, []);
@@ -90,7 +90,7 @@ function scriptedModel(requests) {
     if (tools.includes("website_find_gap")) {
       const gap = results.map((r) => { try { return JSON.parse(r).result?.gaps?.[0]; } catch { return null; } }).find(Boolean);
       if (!used.length) delta = call(["website_find_gap", { kind: "desk", budget: 300 }]);
-      else if (used.length === 1) delta = call(...["tansy_and_pine", "hollis_bentwood", "low_tide_furniture"].map((name) => [tools.find((t) => t.includes(name)), { request: gap.askWorkshopsWith }]));
+      else if (used.length === 1) delta = call(...["arupa_mebel", "tansy_and_pine", "hollis_bentwood", "low_tide_furniture"].map((name) => [tools.find((t) => t.includes(name)), { request: gap.askWorkshopsWith }]));
       else if (!used.includes("website_show_offers")) delta = call(["website_show_offers", { gapId: gap.gapId, kind: "desk" }]);
       else if (!used.includes("website_put_in_room")) delta = call(["website_put_in_room", { offerId: JSON.parse(last.content).result.offers[0].offerId }]);
       else delta = { content: "The Sill Desk from Tansy & Pine stands under your window. It is 91 cm wide, so it leaves 2 cm of the gap." };
@@ -111,9 +111,9 @@ async function withAssistant() {
   await page.locator("#ns-key").fill("otk_test_not_a_real_key");
   await page.locator("#ns-apply").click();
   await page.waitForFunction(() => document.querySelector("#assistant-status")?.dataset.state === "ready");
-  await page.locator("#ns-input").fill("I need a desk for the gap by the window, $300 at most. Ask all three workshops and put the best one in.");
+  await page.locator("#ns-input").fill("I need a desk for the gap by the window, $300 at most. Ask all four workshops and put the best one in.");
   await page.keyboard.press("Enter");
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     const card = page.locator("#ns-msgs .ns-consent:has(button:not(:disabled))").first();
     await card.waitFor();
     assert.match(await card.innerText(), /Desk, up to 93 cm wide, 70 cm deep and 90 cm high, for \$300 or less\./, "The card shows the whole note.");
@@ -125,12 +125,12 @@ async function withAssistant() {
   const box = await page.locator("#ns-input").boundingBox();
   assert.ok(box.y > 0 && box.y + box.height < 900, "The chat stays in view when the offers appear above it.");
   await page.shot("7-assistant-done");
-  assert.equal(await page.locator("#ledger-rows tr").count(), 3);
+  assert.equal(await page.locator("#ledger-rows tr").count(), 4);
   assert.deepEqual([...new Set(await page.locator("#ledger-rows td:nth-child(2)").allInnerTexts())], ["Desk, up to 93 cm wide, 70 cm deep and 90 cm high, for $300 or less."]);
   assert.deepEqual([...new Set(await page.locator("#ledger-rows td:nth-child(3)").allInnerTexts())], ["1 piece offered"]);
   // The workshops' agents are given the note and nothing about the room.
   const theirs = requests.filter((r) => (r.tools || []).some((t) => t.function.name === "website_find_pieces"));
-  assert.equal(theirs.length, 6);
+  assert.equal(theirs.length, 8);
   for (const r of theirs) {
     assert.deepEqual(r.messages.filter((m) => m.role === "user").map((m) => m.content), ["Desk, up to 93 cm wide, 70 cm deep and 90 cm high, for $300 or less."]);
     assert.doesNotMatch(JSON.stringify(r.messages), /your wardrobe|your bed|boxed-in|345/i);
@@ -178,7 +178,7 @@ async function onAPhone() {
   const page = await visit({ width: 390, height: 844 });
   await page.goto(ROOM);
   await page.click("#ask-all");
-  await page.waitForSelector(".offer >> nth=2");
+  await page.waitForSelector(".offer >> nth=3");
   assert.equal(await page.locator("h1").count(), 1);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Nothing runs off the side.");
   await page.evaluate(() => scrollTo(0, 0)); await page.shot("8-phone");
