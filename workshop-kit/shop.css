@@ -1,0 +1,62 @@
+/* The layout every workshop page starts from. theme.css sets the colours and the
+   display type, and changes what it likes. */
+@font-face { font-family: "Display"; src: url("fonts/display.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 "Atkinson Hyperlegible Next", system-ui, sans-serif; }
+h1, h2, h3, .shop-name { font-family: "Display", serif; font-weight: var(--display-weight, 400); line-height: 1.12; margin: 0; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 62ch; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; background: var(--surface); padding: 10px 14px; z-index: 5; }
+.demo-note { max-width: none; margin: 0; padding: 9px clamp(16px, 5vw, 72px); background: var(--ink); color: var(--paper); font-size: 15px; }
+header, main, footer { padding-inline: clamp(16px, 5vw, 72px); max-width: 1360px; margin-inline: auto; }
+header { display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; justify-content: space-between; padding-block: 26px 20px; }
+.shop-name { font-size: 27px; }
+nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+nav a { padding-block: 12px; }
+section { padding-block: clamp(36px, 6vw, 72px); border-top: 1px solid var(--line); }
+section h2 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 22px; }
+.opening { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 80px); padding-top: clamp(24px, 4vw, 52px); border-top: 0; }
+.opening h1 { font-size: clamp(33px, 4.4vw, 58px); margin-bottom: 18px; }
+form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 22px; max-width: 480px; }
+label { display: grid; gap: 5px; font-size: 15px; }
+.wide, form button { grid-column: 1 / -1; }
+.opening input, .opening select { width: 100%; min-height: 46px; padding: 8px 11px; font: inherit; font-size: 17px; color: var(--ink); background: var(--surface); border: 1px solid var(--quiet); border-radius: 3px; }
+.opening form button { min-height: 50px; border: 0; border-radius: 3px; background: var(--action); color: var(--on-action, #fff); font: inherit; font-weight: 650; cursor: pointer; }
+.opening form button:hover { filter: brightness(0.9); }
+#size-results { display: grid; gap: 34px; align-content: start; }
+.size-none { color: var(--quiet); padding-top: 12px; }
+.sheet h3 { font-size: 27px; margin: 14px 0 6px; }
+.sheet p { margin-bottom: 4px; }
+.sheet-size, .piece-sizes { font-variant-numeric: tabular-nums; }
+.sheet-price, .piece-price { font-weight: 650; }
+.elevation { display: block; width: 100%; max-height: 330px; }
+.elevation-gap { fill: var(--surface); stroke: var(--quiet); stroke-dasharray: 3 2; stroke-width: 0.7; }
+.elevation-floor { stroke: var(--ink); stroke-width: 1; }
+.tape-body { fill: #f3c01c; }
+.tape-ticks { stroke: #26211a; stroke-width: 0.6; fill: none; }
+#piece-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px 56px; }
+#piece-list li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 22px; align-items: end; }
+#piece-list .elevation { max-height: 170px; }
+#piece-list h3 { font-size: 23px; margin-bottom: 6px; }
+#piece-list p { margin-bottom: 5px; }
+dl { display: grid; grid-template-columns: minmax(130px, 220px) minmax(0, 62ch); gap: 14px 32px; margin: 0; }
+dt { font-weight: 650; }
+dd { margin: 0; }
+.assistant > * { max-width: 860px; }
+footer { padding-block: 26px 44px; border-top: 1px solid var(--line); color: var(--quiet); }
+footer a { display: inline-block; padding-block: 8px; }
+@media (max-width: 860px) {
+  .opening { grid-template-columns: minmax(0, 1fr); }
+  dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  dd { margin-bottom: 14px; }
+}
+@media (max-width: 480px) {
+  #piece-list li { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; }
+}
+.contact { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 10px; font-weight: 650; }
+.contact a { padding-block: 10px; }
+.sheet-price::first-letter { text-transform: uppercase; }

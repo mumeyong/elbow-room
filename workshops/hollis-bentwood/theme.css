@@ -1,0 +1,9 @@
+/* Hollis Bentwood: café-chair brown and oxblood, light geometric type, round corners
+   because the furniture has no square ones. */
+:root { --paper: #f3eeea; --surface: #ffffff; --ink: #35201a; --quiet: #75605a; --line: #dccfc8; --action: #8e2f2a; --display-weight: 400; }
+.shop-name { font-size: 30px; letter-spacing: -0.01em; }
+.opening { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.opening-words { order: 2; }
+.opening h1 { font-weight: 300; letter-spacing: -0.02em; }
+.opening input, .opening select, .opening form button { border-radius: 23px; padding-inline: 18px; }
+@media (max-width: 860px) { .opening { grid-template-columns: minmax(0, 1fr); } .opening-words { order: 0; } }

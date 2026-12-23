@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elbow Room: furniture for the gap you have</title>
+  <meta name="description" content="Draw your room, pick a gap, and ask small workshops what they would make for it. They learn its size and your budget, and never see the plan.">
+  <meta name="theme-color" content="#17463c">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="js/app.js">
+  <link rel="stylesheet" href="shared/assistant.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#find">Skip to finding a piece</a>
+  <header class="top">
+    <p class="wordmark">Elbow Room</p>
+    <nav aria-label="On this page"><a href="#find">Find a piece</a><a href="#assistant">Assistant</a><a href="#ledger">What was sent</a><a href="#makers">For makers</a></nav>
+  </header>
+  <main>
+    <section class="room" aria-label="Your room">
+      <div class="room-bar">
+        <p id="hint">Drag anything on the plan. The doors too.</p><p id="notice" role="alert" hidden></p>
+        <div><button type="button" class="plain" id="undo" disabled>Undo</button><button type="button" class="plain" id="start-empty">Empty room</button><button type="button" class="plain" id="start-sample">Sample room</button></div>
+      </div>
+      <div class="views" id="views">
+        <div id="plan"></div>
+        <div class="view3d-frame"><div id="view3d"></div><div id="turns"><button type="button" class="plain" id="turn-left">Turn left</button><button type="button" class="plain" id="turn-right">Turn right</button></div></div>
+      </div>
+      <div id="problems" aria-live="polite"></div>
+      <div id="inspector" role="group" aria-label="Sizes"></div>
+    </section>
+
+    <div class="side">
+      <section id="find" aria-labelledby="find-heading">
+        <h1 id="find-heading">Furniture for the gap you have</h1>
+        <p class="lede">Draw your room and pick a piece. Small workshops tell you what they would make for that gap. They learn its size and your budget, and never see the plan.</p>
+        <fieldset><legend>I need a</legend><div id="kinds"></div></fieldset>
+        <div class="limits">
+          <label>No wider than, cm <input id="wish" type="number" inputmode="numeric" min="10" max="600"></label>
+          <label>Most to spend, $ <input id="budget" type="number" inputmode="numeric" min="1" max="100000" placeholder="any"></label>
+        </div>
+        <div id="gap" aria-live="polite"></div>
+        <div id="note">
+          <p>A workshop you ask gets this note, word for word:</p>
+          <blockquote id="note-text"></blockquote>
+        </div>
+        <button type="button" class="ask" id="ask-all">Send this to all</button>
+        <ul id="workshop-list"></ul>
+        <p id="not-makers"></p>
+        <details class="add">
+          <summary>Add another workshop by its web address</summary>
+          <form id="add-workshop">
+            <label>Web address <input id="workshop-address" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://your-workshop.example/" required></label>
+            <button type="submit" class="plain">Add it</button>
+          </form>
+          <p id="add-status" role="status"></p>
+        </details>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Or say it in your own words</h2>
+        <p>The assistant can do everything on this page: change the room, measure, ask the workshops and stand a piece in place. It asks you before it contacts each workshop.</p>
+        <p class="small">It runs in your browser with your own AI provider key. That provider sees your messages and what the assistant reads from the drawing.</p>
+        <p id="assistant-status" role="status">Connecting the assistant.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section id="ledger" aria-labelledby="ledger-heading">
+        <h2 id="ledger-heading">What the workshops were told</h2>
+        <p id="ledger-empty">Nothing yet. Every note that leaves this page is listed here, exactly as it was sent.</p>
+        <table id="ledger-table" hidden><thead><tr><th scope="col">Workshop</th><th scope="col">What it got</th><th scope="col">Result</th></tr></thead><tbody id="ledger-rows"></tbody></table>
+        <p class="small">Your plan is kept in this browser. If you use the assistant, your AI provider sees what it reads from the plan. Like any website, a workshop you ask can also see your internet address and that the note came from Elbow Room.</p>
+      </section>
+    </div>
+  </main>
+
+  <section id="makers" aria-labelledby="makers-heading">
+    <div>
+      <h2 id="makers-heading">You make furniture? Answer from your own website.</h2>
+      <p>Big shops sell fixed widths, so odd gaps stay empty. In <a href="https://furniturenews.net/resources/more-shoppers-now-try-buy-and-return-furniture-reports-fixtuur" target="_blank" rel="noopener">a survey of 1,500 UK furniture buyers</a>, 6 in 10 said they had bought furniture online that turned out to be the wrong size, and about half had ordered something that would not go through the door or up the stairs. The survey is by Fixtuur, which sells 3D tools to retailers. A small workshop can cut to the centimetre, if it hears about the gap.</p>
+    </div>
+    <ol>
+      <li><strong>Describe what you make in one file.</strong> Pieces, the sizes you can cut, how you price them, and your delivery notes.</li>
+      <li><strong>Publish the folder on any web host.</strong> The workshop kit turns that file into a page, a size calculator and an assistant. There is no server and no monthly fee to us.</li>
+      <li><strong>Give people your address.</strong> Anyone can add it to their Elbow Room, and other websites' assistants can ask you too.</li>
+    </ol>
+  </section>
+  <footer><p>Elbow Room was made for the Open Agentic Web Challenge. {{WHO_IS_REAL}} Nothing can be ordered here.</p></footer>
+</body>
+</html>

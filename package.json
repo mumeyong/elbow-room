@@ -1,0 +1,22 @@
+{
+  "name": "elbow-room",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Draw your room, and small furniture workshops on their own websites answer for the gap.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs local",
+    "build:production": "node scripts/build.mjs production",
+    "start": "node scripts/build.mjs local && node scripts/serve.mjs",
+    "draft": "node scripts/build.mjs draft && node scripts/serve.mjs draft",
+    "test": "node scripts/build.mjs local && node --test \"tests/*.test.mjs\"",
+    "test:browser": "node tests/browser/check.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}

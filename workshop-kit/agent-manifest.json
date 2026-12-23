@@ -1,0 +1,26 @@
+{
+  "brand": "{{NAME}} Assistant",
+  "networks": [
+    {
+      "name": "{{NETWORK}}",
+      "front_man": "workshop_desk",
+      "hocon": "./{{NETWORK}}.network.json",
+      "description": "",
+      "tags": ["agentified-website", "furniture", "made-to-size"],
+      "sample_queries": []
+    }
+  ],
+  "llm_router": { "base_url": "https://api.otari.ai/api/v1", "mock": false, "byok_router": "https://api.otari.ai/api/v1" },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed", "deny_origins": [], "note": "This workshop answers other sites. It calls none." },
+  "agent_mcp": { "protocol": "nsdeploy-agent-mcp/v1", "network": "{{NETWORK}}", "front_man": "workshop_desk", "available": false, "reason": "This is a static bundle; a public MCP facade requires an application host." },
+  "theme": { "primary": "{{THEME}}" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [{ "network": "{{NETWORK}}", "front_man": "workshop_desk", "aliases": ["{{NETWORK}}", "workshop_desk"], "url": "{{NETWORK}}" }],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "direct_mcp_requires_cors": true, "public_mcp_facade": false },
+  "actions": { "version": 1, "module": "./site-actions.js", "bridge": "./bridge/action-bridge.html", "agentTools": ["get_workshop", "find_pieces", "show_sizes"] }
+}

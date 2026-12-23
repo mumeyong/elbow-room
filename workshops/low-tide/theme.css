@@ -1,0 +1,6 @@
+/* Low Tide Furniture: hull blue, buoy orange and crate stencil lettering. */
+:root { --paper: #e6eeee; --surface: #f8fbfb; --ink: #10313a; --quiet: #48636a; --line: #b7cbcd; --action: #b23c12; --display-weight: 700; }
+body > header { max-width: none; margin: 0; background: #1c5561; color: #f8fbfb; padding-inline: max(clamp(16px, 5vw, 72px), calc((100vw - 1360px) / 2 + 72px)); }
+body > header :focus-visible { outline-color: #f8fbfb; }
+.shop-name { font-size: 32px; text-transform: uppercase; }
+.opening { padding-top: clamp(32px, 5vw, 64px); }

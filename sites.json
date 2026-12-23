@@ -1,0 +1,14 @@
+{
+  "local": {
+    "room": "http://127.0.0.1:8080/",
+    "tansy-and-pine": "http://localhost:8081/",
+    "hollis-bentwood": "http://localhost:8082/",
+    "low-tide": "http://localhost:8083/"
+  },
+  "production": {
+    "room": "https://elbow-room.example/",
+    "tansy-and-pine": "https://tansy-and-pine.example/",
+    "hollis-bentwood": "https://hollis-bentwood.example/",
+    "low-tide": "https://low-tide.example/"
+  }
+}

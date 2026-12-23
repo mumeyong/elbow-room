@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{NAME}}</title>
+  <meta name="description" content="{{TAGLINE}}">
+  <meta name="theme-color" content="{{THEME}}">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="shared/assistant.css">
+  <link rel="stylesheet" href="shop.css">
+  <link rel="stylesheet" href="theme.css">
+  <script type="module" src="js/shop-page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#sizes">Skip to sizes and prices</a>
+  {{DEMO_NOTE}}
+  <header>
+    <p class="shop-name">{{NAME}}</p>
+    <nav aria-label="On this page"><a href="#sizes">Sizes and prices</a><a href="#pieces">What we make</a><a href="#good-to-know">Good to know</a><a href="#assistant">Ask us</a></nav>
+  </header>
+  <main>
+    <section class="opening" id="sizes" aria-labelledby="sizes-heading">
+      <div class="opening-words">
+        <h1 id="sizes-heading">{{TAGLINE}}</h1>
+        <p>{{ABOUT}}</p>
+        <p id="size-intro">Measure your gap and enter it below. We take 2 cm off so the piece can be moved in.</p>
+        <form id="size-form">
+          <label class="wide">I need a <select name="kind"></select></label>
+          <label>Gap width, cm <input name="width" type="number" inputmode="numeric" min="10" max="600" value="120" required></label>
+          <label>Gap depth, cm <input name="depth" type="number" inputmode="numeric" min="10" max="200" value="60" required></label>
+          <label>Gap height, cm <input name="height" type="number" inputmode="numeric" min="10" max="500" value="240" required></label>
+          <label>Most to spend, $ <input name="budget" type="number" inputmode="numeric" min="1" max="100000" placeholder="optional"></label>
+          <button type="submit">Show what fits</button>
+        </form>
+      </div>
+      <div id="size-results" aria-live="polite"><p class="size-none">Your sizes and prices will be drawn here, to scale.</p></div>
+    </section>
+    <section id="pieces" aria-labelledby="pieces-heading"><h2 id="pieces-heading">What we make</h2><ul id="piece-list"></ul></section>
+    <section id="good-to-know" aria-labelledby="facts-heading"><h2 id="facts-heading">Good to know</h2><dl id="fact-list"></dl></section>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask {{NAME}}</h2>
+      <p>Our assistant works out sizes and prices with the same rules as the form above. It uses your own AI provider key, kept in your browser.</p>
+      <p id="assistant-status" role="status">Connecting the assistant.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer><p>{{NAME}} answers <a href="{{ROOM_URL}}">Elbow Room</a>, where you can see our pieces in a drawing of your own room.</p></footer>
+</body>
+</html>
