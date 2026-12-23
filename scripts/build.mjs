@@ -25,16 +25,22 @@ const fill = (text, values) => text.replace(/\{\{([A-Z_]+)\}\}/g, (whole, key) =
   return values[key];
 });
 
-/** The headers a static host has to send. Netlify and Cloudflare Pages read this file. */
-function headers(network) {
+/** The headers a static host has to send, by path. "/*" is every file. */
+function headerRules(network) {
   const open = ["agent-manifest.json", `${network}.network.json`, "links.json", "agent-mcp.json", ".well-known/nsdeploy.json", ".well-known/nsdeploy-agent.json"];
-  return `${open.map((file) => `/${file}\n  Access-Control-Allow-Origin: *`).join("\n")}
-/runtime/sandbox-worker.js
-  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
-/*
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-`;
+  return [
+    ...open.map((file) => [`/${file}`, { "Access-Control-Allow-Origin": "*" }]),
+    ["/runtime/sandbox-worker.js", { "Content-Security-Policy": "default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'" }],
+    ["/*", { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin" }],
+  ];
+}
+
+/** Write them the way each host reads them: _headers for Netlify, vercel.json for Vercel. */
+function writeHeaders(out, network) {
+  const rules = headerRules(network);
+  writeFileSync(path.join(out, "_headers"), `${rules.map(([file, set]) => [file, ...Object.entries(set).map(([key, value]) => `  ${key}: ${value}`)].join("\n")).join("\n")}\n`);
+  const vercel = { framework: null, headers: rules.map(([file, set]) => ({ source: file.replace("*", "(.*)"), headers: Object.entries(set).map(([key, value]) => ({ key, value })) })) };
+  writeFileSync(path.join(out, "vercel.json"), `${JSON.stringify(vercel, null, 2)}\n`);
 }
 
 /**
@@ -55,7 +61,7 @@ function finish(out, network, hocon, manifest) {
   manifest.networks[0].description = JSON.parse(hocon.match(/"description": (".*")/)[1]);
   manifest.networks[0].sample_queries = samples;
   writeFileSync(path.join(out, "agent-manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
-  writeFileSync(path.join(out, "_headers"), headers(network));
+  writeHeaders(out, network);
   const report = execFileSync(process.execPath, [path.join(SKILL, "scripts/build_network.mjs"), path.join(out, `${network}.hocon`), "--manifest", path.join(out, "agent-manifest.json")], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
   for (const line of report.split("\n").filter((l) => /warning/i.test(l) && !EXPECTED.some((text) => l.includes(text)))) console.log(`  ${line}`);
 }

@@ -8,6 +8,10 @@ Rooms have odd gaps: 93 cm between a wardrobe and a boxed-in pipe. Big shops sel
 
 Made for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/), on the [agentic-web](https://github.com/cognizant-ai-labs/agentic-web) runtime.
 
+## Try it online
+
+**https://elbow-room-plan.netlify.app/**. No sign-up and no key: press *Send this to all 3*, then *Stand it in the room*. The demonstration workshops live at [tansy-and-pine](https://tansy-and-pine.netlify.app/), [hollis-bentwood](https://hollis-bentwood.netlify.app/) and [low-tide-furniture](https://low-tide-furniture.netlify.app/).
+
 ## Try it on your computer
 
 You need Node 22 or later. Nothing else has to be installed.
@@ -91,7 +95,7 @@ The unit tests stand a piece in every gap found in 150 random rooms and check th
 
 ## Put it online
 
-Each folder in `dist/production/` is a static website and needs its own origin. Put the four addresses under `production` in `sites.json`, run `npm run build:production`, and upload each folder. The `_headers` file in it works on Netlify and Cloudflare Pages.
+Each folder in `dist/production/` is a static website and needs its own origin. Put your own four addresses under `production` in `sites.json`, run `npm run build:production`, and upload each folder. Each holds the headers it needs as `vercel.json` for Vercel and `_headers` for Netlify.
 
 ## What is in here
 

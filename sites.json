@@ -6,9 +6,9 @@
     "low-tide": "http://localhost:8083/"
   },
   "production": {
-    "room": "https://elbow-room.example/",
-    "tansy-and-pine": "https://tansy-and-pine.example/",
-    "hollis-bentwood": "https://hollis-bentwood.example/",
-    "low-tide": "https://low-tide.example/"
+    "room": "https://elbow-room-plan.netlify.app/",
+    "tansy-and-pine": "https://tansy-and-pine.netlify.app/",
+    "hollis-bentwood": "https://hollis-bentwood.netlify.app/",
+    "low-tide": "https://low-tide-furniture.netlify.app/"
   }
 }
